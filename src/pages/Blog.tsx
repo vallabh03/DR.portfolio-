@@ -18,6 +18,7 @@ export default function Blog() {
 
   return (
     <main className="pb-20 md:pb-28">
+      {/* Blog Header */}
       <section className="container-page pt-12 md:pt-20">
         <motion.div {...entrance(0)} className="max-w-3xl">
           <p className="mb-4 text-sm font-semibold uppercase tracking-[0.2em] text-accent">
@@ -38,12 +39,14 @@ export default function Blog() {
         </motion.div>
       </section>
 
+      {/* Blog Articles */}
       <section className="container-page mt-12 md:mt-16">
         {publishedPosts.length === 0 ? (
           <div className="rounded-2xl border border-line bg-surface px-6 py-16 text-center">
             <h2 className="font-serif text-2xl">
               Articles Coming Soon
             </h2>
+
             <p className="mx-auto mt-3 max-w-lg leading-7 text-muted">
               New healthcare articles and updates will be published here.
               Please check back soon.
@@ -63,23 +66,23 @@ export default function Blog() {
                 }}
                 className="group flex h-full flex-col overflow-hidden rounded-2xl border border-line bg-surface transition-all duration-300 hover:-translate-y-1 hover:shadow-xl"
               >
-                
-{post.image && (
-  <Link
-    to={postPath(post)}
-    aria-label={`Read ${post.title}`}
-    className="mx-4 mt-4 block aspect-video overflow-hidden rounded-xl border border-line bg-surface"
-  >
-    <img
-      src={post.image}
-      alt={post.title}
-      loading="lazy"
-      className="h-full w-full rounded-xl object-cover transition-transform duration-500 group-hover:scale-105"
-    />
-  </Link>
-)}
+                {/* Blog Image with Spacing */}
+                {post.image && (
+                  <Link
+                    to={postPath(post)}
+                    aria-label={`Read ${post.title}`}
+                    className="mx-4 mt-4 block aspect-video overflow-hidden rounded-xl border border-line bg-surface"
+                  >
+                    <img
+                      src={post.image}
+                      alt={post.title}
+                      loading="lazy"
+                      className="h-full w-full rounded-xl object-cover transition-transform duration-500 group-hover:scale-105"
+                    />
+                  </Link>
+                )}
 
-
+                {/* Blog Card Content */}
                 <div className="flex flex-1 flex-col p-6 md:p-7">
                   <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
                     <span className="rounded-full bg-accent/10 px-3 py-1.5 text-xs font-semibold text-accent">
@@ -107,6 +110,7 @@ export default function Blog() {
                     {post.summary}
                   </p>
 
+                  {/* Read More */}
                   <Link
                     to={postPath(post)}
                     className="mt-7 inline-flex min-h-11 items-center gap-2 border-t border-line pt-5 text-sm font-semibold text-accent transition-all duration-300 hover:gap-3 hover:text-accent-hover"
