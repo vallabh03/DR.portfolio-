@@ -1,109 +1,110 @@
 
-import { motion } from 'motion/react'
-import { Link } from 'react-router'
-import { doctor } from '../data/doctor'
-import { formatPostDate, postPath, publishedPosts, readingMinutes } from '../data/blog'
-import { useEntrance } from '../lib/motion'
-import RevealText from '../components/RevealText'
-import { ArrowRight } from '../components/Button'
+import { motion } from "framer-motion"
+import { Link } from "react-router-dom"
+import { doctor } from "@/data/doctor"
+import {
+  publishedPosts,
+  postPath,
+  formatPostDate,
+  readingMinutes,
+} from "@/data/blog"
+import { useEntrance } from "@/hooks/useEntrance"
+import { RevealText } from "@/components/RevealText"
+import { ArrowRight } from "lucide-react"
 
 export default function Blog() {
-  const entrance = useEntrance()
+  const { ref, controls } = useEntrance()
 
   return (
-    <>
-      <section
-        aria-labelledby="blog-title"
-        className="container-page pb-12 pt-10 md:pb-16 md:pt-16 lg:pt-20"
-      >
-        <motion.p
-          className="flex items-center gap-3 text-sm font-semibold uppercase tracking-[0.16em] text-accent"
-          {...entrance(0)}
-        >
-          <span aria-hidden className="h-px w-10 bg-accent" />
-          Blogs & Insights
-        </motion.p>
-
-        <RevealText
-          as="h1"
-          id="blog-title"
-          lines={['Articles and notes']}
-          className="mt-6 font-serif text-[clamp(2.5rem,1.7rem+3vw,4.5rem)] leading-[1.02] tracking-[-0.025em]"
-          delay={0.1}
-          immediate
-        />
-
-        <motion.p
-          className="measure mt-6 text-[1.0625rem] leading-[1.8] text-fg/75"
-          {...entrance(0.35)}
-        >
-          Writing by {doctor.name} on head and neck cancer care,
-          treatment options and important health information for patients and families.
-        </motion.p>
-      </section>
-
-      <section
-        aria-label="Articles"
-        className="container-page pb-20 md:pb-28"
-      >
-        {publishedPosts.length === 0 ? (
+    <main className="min-h-screen bg-background">
+      <section className="relative overflow-hidden border-b border-border bg-surface py-20 md:py-28">
+        <div className="mx-auto max-w-7xl px-6">
           <motion.div
-            className="rounded-3xl border border-line bg-surface px-6 py-12 text-center"
-            {...entrance(0.45)}
+            ref={ref}
+            initial="hidden"
+            animate={controls}
+            className="max-w-3xl"
           >
-            <p className="font-serif text-2xl">No articles yet</p>
-            <p className="mt-3 text-muted">
-              New articles will appear here.
+            <p className="mb-5 text-sm font-semibold uppercase tracking-[0.25em] text-primary">
+              Health Insights & Updates
+            </p>
+
+            <RevealText
+              as="h1"
+              className="mb-6 font-display text-4xl font-semibold leading-tight text-foreground md:text-6xl"
+            >
+              Blogs & Articles
+            </RevealText>
+
+            <p className="max-w-2xl text-base leading-8 text-muted-foreground md:text-lg">
+              Explore informative articles, expert insights and useful
+              healthcare information from {doctor.name}.
             </p>
           </motion.div>
+        </div>
+      </section>
+
+      <section className="mx-auto max-w-7xl px-6 py-16 md:py-24">
+        {publishedPosts.length === 0 ? (
+          <div className="rounded-2xl border border-border bg-surface px-6 py-16 text-center">
+            <h2 className="mb-3 font-display text-2xl font-semibold text-foreground">
+              Articles Coming Soon
+            </h2>
+            <p className="text-muted-foreground">
+              New healthcare articles and updates will be published here.
+              Please check back soon.
+            </p>
+          </div>
         ) : (
-          <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
-            {publishedPosts.map((p, index) => (
+          <div className="grid grid-cols-1 gap-7 sm:grid-cols-2 lg:grid-cols-3">
+            {publishedPosts.map((post, index) => (
               <motion.article
-                key={p.slug}
-                className="group flex h-full flex-col overflow-hidden rounded-2xl border border-line bg-surface transition-all duration-300 hover:-translate-y-1 hover:shadow-xl"
-                {...entrance(0.15 + index * 0.1)}
+                key={post.slug}
+                initial={{ opacity: 0, y: 25 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.15 }}
+                transition={{
+                  duration: 0.5,
+                  delay: index * 0.08,
+                }}
+                className="group flex h-full flex-col overflow-hidden rounded-2xl border border-border bg-card shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-xl"
               >
-                <div className="flex flex-1 flex-col p-6 sm:p-7">
-                  <div className="mb-5 flex items-center justify-between gap-2">
-                    <span className="rounded-full bg-accent/10 px-3 py-1.5 text-xs font-semibold uppercase tracking-wider text-accent">
+                <div className="flex flex-1 flex-col p-7 md:p-8">
+                  <div className="mb-6 flex items-center justify-between gap-3">
+                    <span className="rounded-full bg-primary/10 px-4 py-2 text-xs font-semibold tracking-wide text-primary">
                       Medical Article
                     </span>
-                    <span className="text-xs text-muted">
-                      {readingMinutes(p.body)} min read
+
+                    <span className="text-xs text-muted-foreground">
+                      {readingMinutes(post.body)} min read
                     </span>
                   </div>
 
-                  <p className="text-xs text-muted">
-                    <time dateTime={p.date}>
-                      {formatPostDate(p.date)}
-                    </time>
+                  <p className="mb-4 text-sm text-muted-foreground">
+                    {formatPostDate(post.date)}
                   </p>
 
-                  <h2 className="mt-4 font-serif text-xl leading-snug tracking-tight transition-colors duration-300 group-hover:text-accent sm:text-2xl">
-                    {p.title}
+                  <h2 className="mb-4 font-display text-xl font-semibold leading-snug text-foreground transition-colors duration-300 group-hover:text-primary md:text-2xl">
+                    {post.title}
                   </h2>
 
-                  <p className="mt-4 flex-1 text-sm leading-7 text-fg/75">
-                    {p.summary}
+                  <p className="mb-8 flex-1 text-sm leading-7 text-muted-foreground">
+                    {post.summary}
                   </p>
 
-                  <div className="mt-7 border-t border-line pt-5">
-                    <Link
-                      to={postPath(p)}
-                      aria-label={`Read more: ${p.title}`}
-                      className="inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-accent transition-all duration-300 hover:gap-3 hover:text-accent-hover"
-                    >
-                      <span className="link-underline">Read More</span>
-                      <ArrowRight />
-                    </Link>
-                  </div>
+                  <Link
+                    to={postPath(post)}
+                    className="inline-flex items-center gap-2 border-t border-border pt-5 text-sm font-semibold text-primary transition-all duration-300 hover:gap-3"
+                  >
+                    Read More
+                    <ArrowRight size={17} />
+                  </Link>
                 </div>
               </motion.article>
             ))}
           </div>
         )}
       </section>
-    </>
+    </main>
   )
 }
