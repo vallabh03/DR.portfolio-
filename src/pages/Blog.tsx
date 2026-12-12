@@ -63,20 +63,22 @@ export default function Blog() {
                 }}
                 className="group flex h-full flex-col overflow-hidden rounded-2xl border border-line bg-surface transition-all duration-300 hover:-translate-y-1 hover:shadow-xl"
               >
-                {post.image && (
-                  <Link
-                    to={postPath(post)}
-                    aria-label={`Read ${post.title}`}
-                    className="block aspect-video w-full overflow-hidden bg-surface"
-                  >
-                    <img
-                      src={post.image}
-                      alt={post.title}
-                      loading="lazy"
-                      className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
-                    />
-                  </Link>
-                )}
+                
+{post.image && (
+  <Link
+    to={postPath(post)}
+    aria-label={`Read ${post.title}`}
+    className="mx-4 mt-4 block aspect-video overflow-hidden rounded-xl border border-line bg-surface"
+  >
+    <img
+      src={post.image}
+      alt={post.title}
+      loading="lazy"
+      className="h-full w-full rounded-xl object-cover transition-transform duration-500 group-hover:scale-105"
+    />
+  </Link>
+)}
+
 
                 <div className="flex flex-1 flex-col p-6 md:p-7">
                   <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
