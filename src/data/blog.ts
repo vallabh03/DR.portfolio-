@@ -5,16 +5,19 @@ export type BlogPost = {
   date: string
   summary: string
   body: string
+  image?: string
   draft?: boolean
 }
 
 export const posts: BlogPost[] = [
   {
     slug: "persistent-mouth-ulcers-oral-cancer-specialist",
-    title: "Persistent Mouth Ulcers: When Should You Consult an Oral Cancer Specialist?",
+    title:
+      "Persistent Mouth Ulcers: When Should You Consult an Oral Cancer Specialist?",
     date: "2026-12-12",
     summary:
       "Learn about persistent mouth ulcers, warning signs of oral cancer, specialist evaluation, diagnosis and available treatment options.",
+    image: "/images/persistent-mouth-ulcers.png",
     body: `
 ## What Are Persistent Mouth Ulcers?
 
