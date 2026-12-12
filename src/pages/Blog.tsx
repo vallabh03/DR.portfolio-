@@ -18,7 +18,7 @@ export default function Blog() {
       <section aria-labelledby="blog-title" className="container-page pb-12 pt-10 md:pb-16 md:pt-16 lg:pt-20">
         <motion.p className="flex items-center gap-3 text-sm font-semibold uppercase tracking-[0.16em] text-accent" {...entrance(0)}>
           <span aria-hidden className="h-px w-10 bg-accent" />
-          Blogs
+          Archive Blogs
         </motion.p>
         <RevealText
           as="h1"
