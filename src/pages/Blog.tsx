@@ -1,56 +1,50 @@
 
-import { motion } from "framer-motion"
-import { Link } from "react-router-dom"
-import { doctor } from "@/data/doctor"
+import { motion } from 'motion/react'
+import { Link } from 'react-router'
+import { doctor } from '../data/doctor'
 import {
   publishedPosts,
   postPath,
   formatPostDate,
   readingMinutes,
-} from "@/data/blog"
-import { useEntrance } from "@/hooks/useEntrance"
-import { RevealText } from "@/components/RevealText"
-import { ArrowRight } from "lucide-react"
+} from '../data/blog'
+import { useEntrance } from '../lib/motion'
+import RevealText from '../components/RevealText'
+import { ArrowRight } from '../components/Button'
 
+/** Blog listing page with article image cards. */
 export default function Blog() {
-  const { ref, controls } = useEntrance()
+  const entrance = useEntrance()
 
   return (
-    <main className="min-h-screen bg-background">
-      <section className="relative overflow-hidden border-b border-border bg-surface py-20 md:py-28">
-        <div className="mx-auto max-w-7xl px-6">
-          <motion.div
-            ref={ref}
-            initial="hidden"
-            animate={controls}
-            className="max-w-3xl"
-          >
-            <p className="mb-5 text-sm font-semibold uppercase tracking-[0.25em] text-primary">
-              Health Insights & Updates
-            </p>
+    <main className="pb-20 md:pb-28">
+      <section className="container-page pt-12 md:pt-20">
+        <motion.div {...entrance(0)} className="max-w-3xl">
+          <p className="mb-4 text-sm font-semibold uppercase tracking-[0.2em] text-accent">
+            Health Insights & Updates
+          </p>
 
-            <RevealText
-              as="h1"
-              className="mb-6 font-display text-4xl font-semibold leading-tight text-foreground md:text-6xl"
-            >
-              Blogs & Articles
-            </RevealText>
+          <RevealText
+            as="h1"
+            lines={['Blogs & Articles']}
+            className="font-serif text-[clamp(2.5rem,2rem+3vw,4.5rem)] leading-[1.08] tracking-[-0.02em]"
+            immediate
+          />
 
-            <p className="max-w-2xl text-base leading-8 text-muted-foreground md:text-lg">
-              Explore informative articles, expert insights and useful
-              healthcare information from {doctor.name}.
-            </p>
-          </motion.div>
-        </div>
+          <p className="mt-6 max-w-2xl text-base leading-8 text-muted md:text-lg">
+            Explore informative articles, expert insights and useful healthcare
+            information from {doctor.name}.
+          </p>
+        </motion.div>
       </section>
 
-      <section className="mx-auto max-w-7xl px-6 py-16 md:py-24">
+      <section className="container-page mt-12 md:mt-16">
         {publishedPosts.length === 0 ? (
-          <div className="rounded-2xl border border-border bg-surface px-6 py-16 text-center">
-            <h2 className="mb-3 font-display text-2xl font-semibold text-foreground">
+          <div className="rounded-2xl border border-line bg-surface px-6 py-16 text-center">
+            <h2 className="font-serif text-2xl">
               Articles Coming Soon
             </h2>
-            <p className="text-muted-foreground">
+            <p className="mx-auto mt-3 max-w-lg leading-7 text-muted">
               New healthcare articles and updates will be published here.
               Please check back soon.
             </p>
@@ -60,44 +54,63 @@ export default function Blog() {
             {publishedPosts.map((post, index) => (
               <motion.article
                 key={post.slug}
-                initial={{ opacity: 0, y: 25 }}
+                initial={{ opacity: 0, y: 24 }}
                 whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, amount: 0.15 }}
+                viewport={{ once: true, amount: 0.12 }}
                 transition={{
                   duration: 0.5,
-                  delay: index * 0.08,
+                  delay: Math.min(index * 0.08, 0.24),
                 }}
-                className="group flex h-full flex-col overflow-hidden rounded-2xl border border-border bg-card shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-xl"
+                className="group flex h-full flex-col overflow-hidden rounded-2xl border border-line bg-surface transition-all duration-300 hover:-translate-y-1 hover:shadow-xl"
               >
-                <div className="flex flex-1 flex-col p-7 md:p-8">
-                  <div className="mb-6 flex items-center justify-between gap-3">
-                    <span className="rounded-full bg-primary/10 px-4 py-2 text-xs font-semibold tracking-wide text-primary">
+                {post.image && (
+                  <Link
+                    to={postPath(post)}
+                    aria-label={`Read ${post.title}`}
+                    className="block aspect-video w-full overflow-hidden bg-surface"
+                  >
+                    <img
+                      src={post.image}
+                      alt={post.title}
+                      loading="lazy"
+                      className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                    />
+                  </Link>
+                )}
+
+                <div className="flex flex-1 flex-col p-6 md:p-7">
+                  <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
+                    <span className="rounded-full bg-accent/10 px-3 py-1.5 text-xs font-semibold text-accent">
                       Medical Article
                     </span>
 
-                    <span className="text-xs text-muted-foreground">
+                    <span className="text-xs text-muted">
                       {readingMinutes(post.body)} min read
                     </span>
                   </div>
 
-                  <p className="mb-4 text-sm text-muted-foreground">
-                    {formatPostDate(post.date)}
+                  <p className="mb-3 text-sm text-muted">
+                    <time dateTime={post.date}>
+                      {formatPostDate(post.date)}
+                    </time>
                   </p>
 
-                  <h2 className="mb-4 font-display text-xl font-semibold leading-snug text-foreground transition-colors duration-300 group-hover:text-primary md:text-2xl">
-                    {post.title}
+                  <h2 className="font-serif text-xl leading-snug tracking-[-0.01em] transition-colors duration-300 group-hover:text-accent md:text-2xl">
+                    <Link to={postPath(post)}>
+                      {post.title}
+                    </Link>
                   </h2>
 
-                  <p className="mb-8 flex-1 text-sm leading-7 text-muted-foreground">
+                  <p className="mt-4 flex-1 text-sm leading-7 text-muted">
                     {post.summary}
                   </p>
 
                   <Link
                     to={postPath(post)}
-                    className="inline-flex items-center gap-2 border-t border-border pt-5 text-sm font-semibold text-primary transition-all duration-300 hover:gap-3"
+                    className="mt-7 inline-flex min-h-11 items-center gap-2 border-t border-line pt-5 text-sm font-semibold text-accent transition-all duration-300 hover:gap-3 hover:text-accent-hover"
                   >
                     Read More
-                    <ArrowRight size={17} />
+                    <ArrowRight />
                   </Link>
                 </div>
               </motion.article>
