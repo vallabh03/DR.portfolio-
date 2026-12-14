@@ -66,7 +66,7 @@ export function blogPages(published: BlogPost[]): PageMeta[] {
     // One page per published article.
     ...published.map(
       (p): PageMeta => ({
-        path: postPath(p),
+        path: postPath(p.slug),
         title: `${p.title} | ${doctor.name}`,
         description: p.summary,
         schemaType: 'BlogPosting',
@@ -74,7 +74,7 @@ export function blogPages(published: BlogPost[]): PageMeta[] {
         headline: p.title,
         crumbs: [
           { name: 'Blog', path: '/blog' },
-          { name: p.title, path: postPath(p) },
+          { name: p.title, path: postPath(p.slug) },
         ],
       }),
     ),
