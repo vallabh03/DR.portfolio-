@@ -66,10 +66,10 @@ export default function Blog() {
                 }}
                 className="group flex h-full flex-col overflow-hidden rounded-2xl border border-line bg-surface transition-all duration-300 hover:-translate-y-1 hover:shadow-xl"
               >
-                {/* Blog Image with Spacing */}
+                {/* Blog Image */}
                 {post.image && (
                   <Link
-                    to={postPath(post)}
+                    to={postPath(post.slug)}
                     aria-label={`Read ${post.title}`}
                     className="mx-4 mt-4 block aspect-video overflow-hidden rounded-xl border border-line bg-surface"
                   >
@@ -101,7 +101,7 @@ export default function Blog() {
                   </p>
 
                   <h2 className="font-serif text-xl leading-snug tracking-[-0.01em] transition-colors duration-300 group-hover:text-accent md:text-2xl">
-                    <Link to={postPath(post)}>
+                    <Link to={postPath(post.slug)}>
                       {post.title}
                     </Link>
                   </h2>
@@ -112,7 +112,7 @@ export default function Blog() {
 
                   {/* Read More */}
                   <Link
-                    to={postPath(post)}
+                    to={postPath(post.slug)}
                     className="mt-7 inline-flex min-h-11 items-center gap-2 border-t border-line pt-5 text-sm font-semibold text-accent transition-all duration-300 hover:gap-3 hover:text-accent-hover"
                   >
                     Read More
