@@ -2,7 +2,11 @@
 import { motion } from 'motion/react'
 import { Link, useParams } from 'react-router'
 import { doctor } from '../data/doctor'
-import { findPost, formatPostDate, readingMinutes } from '../data/blog'
+import {
+  findPost,
+  formatPostDate,
+  readingMinutes,
+} from '../data/blog'
 import { BOOK_PATH } from '../data/navigation'
 import { useEntrance } from '../lib/motion'
 import RevealText from '../components/RevealText'
@@ -11,7 +15,11 @@ import ConsultationDetails from '../components/ConsultationDetails'
 import { ArrowRight } from '../components/Button'
 import NotFound from './NotFound'
 
-/** One article, set for reading, with shared consultation details. */
+/**
+ * Individual blog article page.
+ * ConsultationDetails is shared across all blog articles,
+ * so contact information is maintained in one central data file.
+ */
 export default function BlogPost() {
   const { slug } = useParams()
   const post = findPost(slug)
@@ -25,6 +33,8 @@ export default function BlogPost() {
       className="container-page pb-20 pt-10 md:pb-28 md:pt-16 lg:pt-20"
     >
       <div className="mx-auto max-w-[44rem]">
+
+        {/* Back to all articles */}
         <motion.div {...entrance(0)}>
           <Link
             to="/blog"
@@ -36,9 +46,13 @@ export default function BlogPost() {
             >
               <ArrowRight />
             </span>
-            <span className="link-underline">All articles</span>
+
+            <span className="link-underline">
+              All articles
+            </span>
           </Link>
 
+          {/* Article information */}
           <p className="mt-6 text-sm text-muted">
             <time dateTime={post.date}>
               {formatPostDate(post.date)}
@@ -50,6 +64,7 @@ export default function BlogPost() {
           </p>
         </motion.div>
 
+        {/* Blog featured image */}
         {post.image && (
           <motion.div
             className="mt-8 aspect-video overflow-hidden rounded-2xl border border-line bg-surface"
@@ -64,6 +79,7 @@ export default function BlogPost() {
           </motion.div>
         )}
 
+        {/* Article title */}
         <RevealText
           as="h1"
           id="post-title"
@@ -73,6 +89,7 @@ export default function BlogPost() {
           immediate
         />
 
+        {/* Article summary */}
         <motion.p
           className="mt-6 text-[1.1875rem] leading-[1.7] text-fg/80"
           {...entrance(0.3)}
@@ -80,6 +97,7 @@ export default function BlogPost() {
           {post.summary}
         </motion.p>
 
+        {/* Main article content */}
         <motion.div
           className="mt-10 border-t border-line pt-10"
           {...entrance(0.4)}
@@ -87,9 +105,10 @@ export default function BlogPost() {
           <Markdown source={post.body} />
         </motion.div>
 
-        {/* Shared consultation details appear automatically on every blog */}
+        {/* Dynamic consultation details for every blog */}
         <ConsultationDetails />
 
+        {/* Medical disclaimer */}
         <aside className="mt-8 rounded-2xl border border-line bg-surface p-6 text-sm leading-relaxed text-muted sm:p-7">
           This article is general information and is not medical advice for
           any individual. Please discuss your own situation with your doctor.
@@ -102,6 +121,7 @@ export default function BlogPost() {
           </Link>
           .
         </aside>
+
       </div>
     </article>
   )
