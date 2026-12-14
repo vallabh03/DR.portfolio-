@@ -9,6 +9,10 @@ import RevealText from '../components/RevealText'
 import Markdown from '../components/Markdown'
 import { ArrowRight } from '../components/Button'
 import NotFound from './NotFound'
+import ConsultationDetails from '../components/ConsultationDetails'
+
+<Markdown source={post.body} />
+<ConsultationDetails />
 
 /** One article, set for reading, with a note that it is general information. */
 export default function BlogPost() {
