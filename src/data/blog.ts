@@ -55,6 +55,8 @@ Oral cancer assessment involves understanding the location and extent of the abn
 
 ## How Is Persistent Mouth Ulcer Evaluated?
 
+##Piyush
+
 Accurate evaluation is important when a mouth ulcer does not heal or presents with unusual changes.
 
 My approach begins with understanding the patient’s symptoms, medical history and clinical concerns. A detailed examination helps assess the affected area and determine whether additional investigations are required.
