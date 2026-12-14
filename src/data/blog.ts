@@ -134,11 +134,10 @@ Do not ignore a mouth ulcer that remains unhealed or unusual changes in your ora
 
   {
     slug: 'oral-cancer-surgery-treatment-process',
-    title:
-      'How Is Surgery Performed for Oral Cancer? Understanding the Treatment Process',
+    title: 'Oral Cancer Surgery: Treatment Process',
     date: '2026-12-09',
     summary:
-      'Understand how oral cancer surgery is planned, including tumour removal, neck lymph node management, reconstruction and recovery with Dr. Abhinav Thaduri in Hyderabad.',
+      'Learn how oral cancer surgery is planned, including tumour removal, neck dissection, reconstruction and recovery with Dr. Abhinav Thaduri in Hyderabad.',
     image: '/images/web-blog-2-dr-abhinav.png',
     body: `
 Oral cancer can affect different parts of the mouth, including the tongue, inner cheeks, gums and floor of the mouth. When surgery is considered an appropriate treatment option, understanding the process can help patients and their families feel more prepared. Oral cancer surgery focuses on removing the tumour, addressing possible involvement of neck lymph nodes and planning reconstruction when required.
