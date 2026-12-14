@@ -1,60 +1,89 @@
 
-import { consultationDetails as details } from '../data/consultation'
+import { consultationDetails } from '../data/consultation'
 
 export default function ConsultationDetails() {
+  const details = consultationDetails
+
   return (
     <section
-      aria-labelledby="consultation-heading"
-      className="mt-14 rounded-2xl border border-line bg-surface p-6 sm:p-8"
+      aria-labelledby="consultation-details-heading"
+      className="mt-12 rounded-2xl border border-line bg-surface p-6 sm:p-8"
     >
-      <h2
-        id="consultation-heading"
-        className="font-serif text-2xl leading-tight text-fg sm:text-3xl"
-      >
-        {details.heading}
-      </h2>
+      <div className="max-w-2xl">
+        <p className="text-xs font-semibold uppercase tracking-[0.16em] text-accent">
+          Get in touch
+        </p>
 
-      <p className="mt-3 text-sm leading-relaxed text-muted">
-        {details.description}
-      </p>
+        <h2
+          id="consultation-details-heading"
+          className="mt-2 font-serif text-2xl leading-tight text-fg sm:text-3xl"
+        >
+          {details.heading}
+        </h2>
 
-      <div className="mt-6 space-y-5 text-sm leading-relaxed">
+        <p className="mt-3 text-sm leading-relaxed text-muted">
+          {details.description}
+        </p>
+      </div>
+
+      <div className="mt-6 grid gap-5 sm:grid-cols-2">
         <div>
-          <h3 className="font-semibold text-fg">{details.doctorName}</h3>
-          <p className="mt-1 text-muted">{details.designation}</p>
+          <p className="text-xs font-semibold uppercase tracking-wider text-muted">
+            Doctor
+          </p>
+          <p className="mt-1 font-semibold text-fg">
+            {details.doctorName}
+          </p>
+          <p className="mt-1 text-sm leading-relaxed text-muted">
+            {details.designation}
+          </p>
         </div>
 
         <div>
-          <h3 className="font-semibold text-fg">Hospital</h3>
-          <p className="mt-1 text-muted">{details.hospital}</p>
-          <p className="mt-1 text-muted">{details.address}</p>
+          <p className="text-xs font-semibold uppercase tracking-wider text-muted">
+            Hospital
+          </p>
+          <p className="mt-1 font-semibold text-fg">
+            {details.hospital}
+          </p>
+          <p className="mt-1 text-sm leading-relaxed text-muted">
+            {details.address}
+          </p>
         </div>
 
         <div>
-          <h3 className="font-semibold text-fg">Contact</h3>
+          <p className="text-xs font-semibold uppercase tracking-wider text-muted">
+            Phone
+          </p>
           <a
             href={details.phoneLink}
-            className="mt-1 inline-block font-medium text-accent hover:text-accent-hover"
+            className="mt-1 inline-block font-semibold text-accent hover:text-accent-hover"
           >
             {details.phoneDisplay}
           </a>
         </div>
 
         <div>
-          <h3 className="font-semibold text-fg">Email</h3>
+          <p className="text-xs font-semibold uppercase tracking-wider text-muted">
+            Email
+          </p>
           <a
             href={details.emailLink}
             target="_blank"
             rel="noopener noreferrer"
-            className="mt-1 inline-block break-all font-medium text-accent hover:text-accent-hover"
+            className="mt-1 inline-block break-all font-semibold text-accent hover:text-accent-hover"
           >
             {details.email}
           </a>
         </div>
 
-        <div>
-          <h3 className="font-semibold text-fg">Consultation Hours</h3>
-          <p className="mt-1 text-muted">{details.workingHours}</p>
+        <div className="sm:col-span-2">
+          <p className="text-xs font-semibold uppercase tracking-wider text-muted">
+            Consultation Hours
+          </p>
+          <p className="mt-1 text-sm font-medium text-fg">
+            {details.workingHours}
+          </p>
         </div>
       </div>
     </section>
