@@ -22,7 +22,7 @@ import NotFound from './NotFound'
  */
 export default function BlogPost() {
   const { slug } = useParams()
-  const post = findPost(slug)
+  const post = slug ? findPost(slug) : undefined
   const entrance = useEntrance()
 
   if (!post) return <NotFound />
