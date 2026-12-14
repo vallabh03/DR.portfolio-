@@ -27,7 +27,7 @@ export default function Blog() {
 
           <RevealText
             as="h1"
-            lines={['Blogs & Articles']}
+            lines={['Blogss & Articles']}
             className="font-serif text-[clamp(2.5rem,2rem+3vw,4.5rem)] leading-[1.08] tracking-[-0.02em]"
             immediate
           />
