@@ -7,14 +7,11 @@ import { BOOK_PATH } from '../data/navigation'
 import { useEntrance } from '../lib/motion'
 import RevealText from '../components/RevealText'
 import Markdown from '../components/Markdown'
+import ConsultationDetails from '../components/ConsultationDetails'
 import { ArrowRight } from '../components/Button'
 import NotFound from './NotFound'
-import ConsultationDetails from '../components/ConsultationDetails'
 
-<Markdown source={post.body} />
-<ConsultationDetails />
-
-/** One article, set for reading, with a note that it is general information. */
+/** One article, set for reading, with shared consultation details. */
 export default function BlogPost() {
   const { slug } = useParams()
   const post = findPost(slug)
@@ -55,14 +52,14 @@ export default function BlogPost() {
 
         {post.image && (
           <motion.div
-            className="mt-8 overflow-hidden rounded-2xl"
-            {...entrance(0.1)}
+            className="mt-8 aspect-video overflow-hidden rounded-2xl border border-line bg-surface"
+            {...entrance(0.15)}
           >
             <img
               src={post.image}
               alt={post.title}
+              className="h-full w-full object-cover"
               fetchPriority="high"
-              className="aspect-video h-auto max-h-[480px] w-full object-cover"
             />
           </motion.div>
         )}
@@ -90,9 +87,13 @@ export default function BlogPost() {
           <Markdown source={post.body} />
         </motion.div>
 
-        <aside className="mt-14 rounded-2xl border border-line bg-surface p-6 text-sm leading-relaxed text-muted sm:p-7">
+        {/* Shared consultation details appear automatically on every blog */}
+        <ConsultationDetails />
+
+        <aside className="mt-8 rounded-2xl border border-line bg-surface p-6 text-sm leading-relaxed text-muted sm:p-7">
           This article is general information and is not medical advice for
-          any individual. Please discuss your own situation with your doctor.{' '}
+          any individual. Please discuss your own situation with your doctor.
+          {' '}
           <Link
             to={BOOK_PATH}
             className="font-semibold text-accent hover:text-accent-hover"
