@@ -12,7 +12,7 @@ export type BlogPost = {
 export const posts: BlogPost[] = [
   {
     slug: 'persistent-mouth-ulcers-oral-cancer-specialist',
-    title: 'Persistent Mouth Ulcers: When to See a Specialist',
+    title: 'Persistent Mouth Ulcers: Key Signs',
     date: '2026-12-07',
     summary:
       'Learn when persistent mouth ulcers need specialist evaluation, warning signs and how Dr. Abhinav Thaduri can help in Hyderabad.',
