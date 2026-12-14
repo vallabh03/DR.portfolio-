@@ -11,13 +11,18 @@ export type BlogPost = {
 
 export const posts: BlogPost[] = [
   {
-    slug: "persistent-mouth-ulcers-oral-cancer-specialist",
+    slug: 'persistent-mouth-ulcers-oral-cancer-specialist',
+
     title:
-      "Persistent Mouth Ulcers: When Should You Consult an Oral Cancer Specialist?",
-    date: "2026-12-07",
+      'Persistent Mouth Ulcers: When Should You Consult an Oral Cancer Specialist?',
+
+    date: '2026-12-07',
+
     summary:
-      "Learn about persistent mouth ulcers, warning signs of oral cancer, specialist evaluation, diagnosis and treatment options with Dr. Abhinav Thaduri in Hyderabad.",
-    image: "/images/persistent-mouth-ulcers.png",
+      'Learn about persistent mouth ulcers, warning signs of oral cancer, specialist evaluation, diagnosis and treatment options with Dr. Abhinav Thaduri in Hyderabad.',
+
+    image: '/images/persistent-mouth-ulcers.png',
+
     body: `
 ## What Are Persistent Mouth Ulcers?
 
@@ -58,25 +63,17 @@ Oral cancer assessment involves understanding the location and extent of the abn
 
 Accurate evaluation is important when a mouth ulcer does not heal or presents with unusual changes.
 
-My approach begins with understanding the patient's symptoms, medical history and clinical concerns. A detailed examination helps assess the affected area and determine whether additional investigations are required.
+My approach begins with understanding the patient’s symptoms, medical history and clinical concerns. A detailed examination helps assess the affected area and determine whether additional investigations are required.
 
 Depending on the findings, the evaluation may involve:
 
-### 1. Clinical Examination
+1. **Clinical Examination:** Examining the tongue, gums, inner cheeks, floor of the mouth and other relevant oral structures.
 
-Examining the tongue, gums, inner cheeks, floor of the mouth and other relevant oral structures.
+2. **Diagnostic Assessment:** Reviewing the clinical findings and recommending appropriate investigations to understand the nature and extent of the abnormality.
 
-### 2. Diagnostic Assessment
+3. **Biopsy and Reports:** Reviewing biopsy findings and relevant diagnostic records when available to establish the diagnosis.
 
-Reviewing the clinical findings and recommending appropriate investigations to understand the nature and extent of the abnormality.
-
-### 3. Biopsy and Reports
-
-Reviewing biopsy findings and relevant diagnostic records when available to establish the diagnosis.
-
-### 4. Treatment Planning
-
-Discussing suitable treatment options based on the diagnosis, disease extent and the patient's general health.
+4. **Treatment Planning:** Discussing suitable treatment options based on the diagnosis, disease extent and the patient’s general health.
 
 Patients who already have biopsy reports, scans or previous treatment records should bring them during their consultation.
 
@@ -120,7 +117,7 @@ Oral cancer can affect the tongue, inner cheeks, gums, floor of the mouth and ot
 
 ### 4. Is surgery necessary for every oral cancer patient?
 
-Not necessarily. Treatment depends on the diagnosis, location and extent of the disease, previous treatment and the patient's general health. Surgical treatment may be recommended when clinically appropriate.
+Not necessarily. Treatment depends on the diagnosis, location and extent of the disease, previous treatment and the patient’s general health. Surgical treatment may be recommended when clinically appropriate.
 
 ### 5. Why is reconstruction important after oral cancer surgery?
 
@@ -135,26 +132,6 @@ I am Dr. Abhinav Thaduri, Consultant Head and Neck Surgical Oncologist at Contin
 My clinical practice includes oral cancer surgery, neck dissection, tumour removal and reconstructive planning. As an Oral Cancer Surgeon in Gachibowli, Hyderabad, I focus on evaluating oral cancers and planning appropriate surgical care. I also provide assessment and surgical care for thyroid, parathyroid, salivary gland, laryngeal and hypopharyngeal cancers.
 
 Patients seeking specialist guidance for head and neck conditions can consult me for evaluation, second opinions, treatment planning and support throughout recovery. As a Head and Neck Cancer Surgeon in Gachibowli, Hyderabad, I aim to provide individualised care that considers both cancer treatment and quality of life.
-
-## Consultation Details
-
-**Dr. Abhinav Thaduri**
-
-Consultant Head and Neck Surgical Oncologist
-
-Continental Hospitals, Continental Cancer Centre,
-
-Plot No. 3, Road No. 2, Financial District,
-
-Gachibowli, Nanakramguda,
-
-Hyderabad, Telangana – 500032.
-
-**Contact:** [+91 77801 61363](tel:+917780161363)
-
-**Email:** [dr.abhinavthaduri.hnonco@gmail.com](https://mail.google.com/mail/?view=cm&fs=1&to=dr.abhinavthaduri.hnonco@gmail.com)
-
-**Consultation Hours:** Monday to Saturday, 9:00 AM – 5:00 PM.
 
 Do not ignore a mouth ulcer that remains unhealed or unusual changes in your oral tissues. Schedule a consultation for a detailed assessment, clear treatment guidance and personalised care focused on both cancer control and quality of life.
 `,
@@ -171,10 +148,10 @@ export const findPost = (slug: string | undefined) =>
 export const postPath = (p: BlogPost) => `/blog/${p.slug}`
 
 export function formatPostDate(iso: string) {
-  return new Date(iso + "T00:00:00").toLocaleDateString("en-IN", {
-    day: "numeric",
-    month: "long",
-    year: "numeric",
+  return new Date(iso + 'T00:00:00').toLocaleDateString('en-IN', {
+    day: 'numeric',
+    month: 'long',
+    year: 'numeric',
   })
 }
 
