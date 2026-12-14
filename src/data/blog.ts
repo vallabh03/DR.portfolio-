@@ -53,7 +53,7 @@ Common areas requiring evaluation include:
 
 Oral cancer assessment involves understanding the location and extent of the abnormality. A specialist may recommend further investigations and treatment planning based on the clinical findings.
 
-## How Is Persistent Mouth Ulcer Evaluated?
+## How Is Persistent Mouth Ulcer Evaluated vvvvvvvv?
 
 ##Piyush
 
