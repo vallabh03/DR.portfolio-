@@ -269,9 +269,9 @@ Oral cancer can affect the tongue, inner cheeks, gums, lips, floor of the mouth 
 
 No. Treatment depends on the diagnosis, location and extent of the disease, previous treatment and the patient's general health. Surgery may be recommended when clinically appropriate. Other treatments may also be considered as part of an individualised treatment plan.
 
-### 5. Why is reconstruction important after oral cancer surgery?
+### 5. What happens during an oral cancer consultation?
 
-Reconstruction may help restore affected tissues and support important functions such as speaking, chewing and swallowing. The type of reconstructive procedure depends on the extent of surgery, the area affected and the patient's individual needs.
+During an oral cancer consultation, the specialist reviews your symptoms, medical history and previous investigation reports. A clinical examination of the mouth and neck may be performed to assess any unusual changes. Depending on the findings, additional investigations or a biopsy may be recommended to establish the diagnosis and plan appropriate treatment.
 
 ### 6. How long does an ordinary mouth ulcer usually take to heal?
 
