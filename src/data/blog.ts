@@ -8,16 +8,18 @@ export type BlogPost = {
   image?: string
   draft?: boolean
 }
-const posts: BlogPost[] = [
+
+export const posts: BlogPost[] = [
   {
     slug: 'persistent-mouth-ulcers-oral-cancer-specialist',
-    title: 'Persistent Mouth Ulcers: When Should You Consult an Oral Cancer Specialist?',
+    title:
+      'Persistent Mouth Ulcers: When Should You Consult an Oral Cancer Specialist?',
     date: '2026-12-07',
     summary:
       'Learn when persistent mouth ulcers need specialist evaluation, the warning signs to look for and how oral cancer is assessed by Dr. Abhinav Thaduri in Hyderabad.',
     image: '/images/persistent-mouth-ulcers.png',
     body: `
-## What Are Persistent Mouth Ulcers Hello World Piyush?
+## What Are Persistent Mouth Ulcers?
 
 Mouth ulcers are sores that develop on the soft tissues inside the mouth, including the tongue, inner cheeks, gums and floor of the mouth. While some oral sores may resolve, an ulcer that remains unhealed or keeps recurring should not be overlooked.
 
@@ -52,9 +54,7 @@ Common areas requiring evaluation include:
 
 Oral cancer assessment involves understanding the location and extent of the abnormality. A specialist may recommend further investigations and treatment planning based on the clinical findings.
 
-## How Is Persistent Mouth Ulcer Evaluated vvvvvvvv?
-
-##Piyush
+## How Is Persistent Mouth Ulcer Evaluated?
 
 Accurate evaluation is important when a mouth ulcer does not heal or presents with unusual changes.
 
@@ -134,7 +134,8 @@ Do not ignore a mouth ulcer that remains unhealed or unusual changes in your ora
 
   {
     slug: 'oral-cancer-surgery-treatment-process',
-    title: 'How Is Surgery Performed for Oral Cancer? Understanding the Treatment Process',
+    title:
+      'How Is Surgery Performed for Oral Cancer? Understanding the Treatment Process',
     date: '2026-12-09',
     summary:
       'Understand how oral cancer surgery is planned, including tumour removal, neck lymph node management, reconstruction and recovery with Dr. Abhinav Thaduri in Hyderabad.',
