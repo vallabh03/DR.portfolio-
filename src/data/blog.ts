@@ -12,11 +12,10 @@ export type BlogPost = {
 export const posts: BlogPost[] = [
   {
     slug: 'persistent-mouth-ulcers-oral-cancer-specialist',
-    title:
-      'Persistent Mouth Ulcers: When Should You Consult an Oral Cancer Specialist?',
+    title: 'Persistent Mouth Ulcers: When to See a Specialist',
     date: '2026-12-07',
     summary:
-      'Learn when persistent mouth ulcers need specialist evaluation, the warning signs to look for and how oral cancer is assessed by Dr. Abhinav Thaduri in Hyderabad.',
+      'Learn when persistent mouth ulcers need specialist evaluation, warning signs and how Dr. Abhinav Thaduri can help in Hyderabad.',
     image: '/images/persistent-mouth-ulcers.png',
     body: `
 ## What Are Persistent Mouth Ulcers?
