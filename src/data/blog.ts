@@ -211,16 +211,6 @@ Yes. Patients can seek a review of an established diagnosis or proposed treatmen
 
 Choosing an experienced head and neck surgical oncologist can help patients understand their diagnosis, surgical options and recovery requirements. Dr. Abhinav Thaduri is a Consultant Head and Neck Surgical Oncologist at Continental Cancer Centre, Continental Hospitals, Hyderabad. He has more than a decade of experience across otolaryngology, head and neck surgery and oncology, with specialist training from AIIMS Rishikesh and Gandhi Medical College, Hyderabad, and visiting fellowship training at the University of Brescia, Italy.
 
-For specialist assessment and individualised treatment planning, visit:
-
-**Dr. Abhinav Thaduri**
-
-Continental Cancer Centre, Continental Hospitals
-
-Plot No. 3, Road No. 2, Financial District,  
-Gachibowli, Nanakramguda,  
-Hyderabad, Telangana – 500032.
-
 Timely specialist evaluation can help patients understand their treatment choices, plan appropriate surgical care and receive guidance that considers both cancer control and quality of life.
 `,
   },
