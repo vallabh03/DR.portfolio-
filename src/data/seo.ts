@@ -1,38 +1,38 @@
+
 import { doctor, hasValue, QUALIFICATIONS } from './doctor.ts'
 import { BOOK_PATH } from './navigation.ts'
 import { visibleSections } from './gallery.ts'
 import { postPath, publishedPosts, type BlogPost } from './blog.ts'
 
 /**
- * Search and sharing details for every page, built from the doctor's data so
- * nothing is stated here that the site does not already say. Used at build time
- * (one HTML file per page with its own head, plus the sitemap and robots.txt)
- * and in the browser as visitors move between pages.
+ * Search and sharing details for every page.
+ * Used at build time and in the browser.
  */
 
-/**
- * The production address, without a trailing slash: the single place it is set.
- * It must match the domain the site is served from; canonical links, the
- * sitemap, robots.txt and social previews all derive from it.
- */
 export const SITE_URL = 'https://www.drabhinavthaduri.in'
 
 /** Shared preview image for links (1200 × 630). */
-export const OG_IMAGE = { path: '/og-image.jpg', width: 1200, height: 630, alt: `${doctor.name}, ${doctor.title}` }
+export const OG_IMAGE = {
+  path: '/og-image.jpg',
+  width: 1200,
+  height: 630,
+  alt: `${doctor.name}, ${doctor.title}`,
+}
 
 export type PageMeta = {
   path: string
   title: string
   description: string
-  /** Kept out of search results (and out of the sitemap). */
   noindex?: boolean
-  /** Schema.org type for this page's own WebPage entry. */
-  schemaType?: 'WebPage' | 'AboutPage' | 'ContactPage' | 'MedicalWebPage' | 'CollectionPage' | 'BlogPosting'
-  /** Publication date of a blog article (YYYY-MM-DD). */
+  schemaType?:
+    | 'WebPage'
+    | 'AboutPage'
+    | 'ContactPage'
+    | 'MedicalWebPage'
+    | 'CollectionPage'
+    | 'BlogPosting'
   published?: string
-  /** A blog article's own title, for its BlogPosting headline. */
   headline?: string
-  /** Breadcrumb trail below Home, e.g. [{ name: 'Gallery', path: '/gallery' }, …]. */
   crumbs?: { name: string; path: string }[]
 }
 
@@ -41,16 +41,20 @@ const city = 'Hyderabad'
 const practice = hasValue(contact.clinic) ? contact.clinic : city
 const role = doctor.title.toLowerCase()
 
-/** "a, b and c" */
-const listOf = (items: string[]) => (items.length < 2 ? items.join('') : `${items.slice(0, -1).join(', ')} and ${items.at(-1)}`)
+/** Format a list as "a, b and c". */
+const listOf = (items: string[]) =>
+  items.length < 2
+    ? items.join('')
+    : `${items.slice(0, -1).join(', ')} and ${items.at(-1)}`
 
 const areas = doctor.expertise.filter((e) => hasValue(e.title))
-const education = (doctor.credentials.find((g) => g.category === QUALIFICATIONS)?.items ?? []).filter((c) => hasValue(c.title))
+
+const education = (
+  doctor.credentials.find((g) => g.category === QUALIFICATIONS)?.items ?? []
+).filter((c) => hasValue(c.title))
 
 /**
- * The blog index and one page per published article. The index is kept out of
- * search results (and the sitemap) while there are no articles, and indexed as
- * soon as the first one is published.
+ * Blog index and individual published article pages.
  */
 export function blogPages(published: BlogPost[]): PageMeta[] {
   return [
@@ -59,11 +63,10 @@ export function blogPages(published: BlogPost[]): PageMeta[] {
       title: `Head and Neck Cancer Articles | ${doctor.name}`,
       description: `Articles by ${doctor.name}, ${role} at ${practice}, on head and neck cancer care for patients and families.`,
       schemaType: 'CollectionPage',
-      // An empty list of articles has nothing to offer searchers; it is indexed once the first article is published.
       noindex: published.length === 0,
       crumbs: [{ name: 'Blog', path: '/blog' }],
     },
-    // One page per published article.
+
     ...published.map(
       (p): PageMeta => ({
         path: postPath(p.slug),
@@ -90,14 +93,18 @@ export const pages: PageMeta[] = [
   {
     path: '/about',
     title: `About ${doctor.name} | Head and Neck Surgical Oncologist`,
-    description: `Background, training (${education.map((c) => c.title.split(' ')[0]).join(', ')}) and approach to care of ${doctor.name}, ${role} at ${practice}.`,
+    description: `Background, training (${education
+      .map((c) => c.title.split(' ')[0])
+      .join(', ')}) and approach to care of ${doctor.name}, ${role} at ${practice}.`,
     schemaType: 'AboutPage',
     crumbs: [{ name: 'About', path: '/about' }],
   },
   {
     path: '/expertise',
     title: `Head and Neck Cancer Surgery in ${city} | ${doctor.name}`,
-    description: `${doctor.name} in ${city}: ${listOf(areas.slice(0, 4).map((a) => a.title.toLowerCase()))}.`,
+    description: `${doctor.name} in ${city}: ${listOf(
+      areas.slice(0, 4).map((a) => a.title.toLowerCase()),
+    )}.`,
     schemaType: 'MedicalWebPage',
     crumbs: [{ name: 'Expertise', path: '/expertise' }],
   },
@@ -107,7 +114,9 @@ export const pages: PageMeta[] = [
     crumbs: [{ name: 'Research', path: '/research' }],
     description: `Research and publications by ${doctor.name} on oral cancer staging, functional recovery and survivorship, with qualifications, training and professional memberships.`,
   },
+
   ...blogPages(publishedPosts),
+
   {
     path: '/gallery',
     title: `Conferences, Talks and Interviews | ${doctor.name}`,
@@ -128,12 +137,15 @@ export const pages: PageMeta[] = [
     description: `Request a consultation with ${doctor.name}, ${role} at ${practice}. Choose a preferred date and time slot.`,
     crumbs: [{ name: 'Book a consultation', path: BOOK_PATH }],
   },
-  // One page per gallery section that is switched on. Surgical images stay out of search results.
+
+  // One page per gallery section that is switched on.
   ...visibleSections.map(
     (s): PageMeta => ({
       path: `/gallery/${s.slug}`,
       title: `${s.title} | ${doctor.name}`,
-      description: `${s.title}: ${s.intro.charAt(0).toLowerCase()}${s.intro.slice(1).replace(/\.$/, '')}. ${doctor.name}, ${city}.`,
+      description: `${s.title}: ${s.intro.charAt(0).toLowerCase()}${s.intro
+        .slice(1)
+        .replace(/\.$/, '')}. ${doctor.name}, ${city}.`,
       noindex: s.sensitive,
       schemaType: 'CollectionPage',
       crumbs: [
@@ -153,7 +165,8 @@ export const notFoundPage: PageMeta = {
 }
 
 /** The details for a path; anything unknown is the not-found page. */
-export const pageMeta = (pathname: string): PageMeta => pages.find((p) => p.path === pathname) ?? notFoundPage
+export const pageMeta = (pathname: string): PageMeta =>
+  pages.find((p) => p.path === pathname) ?? notFoundPage
 
 export const absoluteUrl = (path: string) => `${SITE_URL}${path}`
 
@@ -161,12 +174,16 @@ export const absoluteUrl = (path: string) => `${SITE_URL}${path}`
 export function sitemapXml(lastmod: string, list: PageMeta[] = pages) {
   const urls = list
     .filter((p) => !p.noindex)
-    .map((p) => `  <url>\n    <loc>${absoluteUrl(p.path)}</loc>\n    <lastmod>${lastmod}</lastmod>\n  </url>`)
+    .map(
+      (p) =>
+        `  <url>\n    <loc>${absoluteUrl(p.path)}</loc>\n    <lastmod>${lastmod}</lastmod>\n  </url>`,
+    )
     .join('\n')
+
   return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls}\n</urlset>\n`
 }
 
-/** robots.txt: everything public is crawlable except the API and the consent-gated surgical photographs. */
+/** robots.txt: public pages are crawlable except API and consent-gated surgical photographs. */
 export const robotsTxt = () =>
   [
     'User-agent: *',
@@ -181,23 +198,51 @@ export const robotsTxt = () =>
 
 /* ── Structured data (schema.org) ─────────────────────────────────────────── */
 
-const ids = { person: `${SITE_URL}/#person`, physician: `${SITE_URL}/#physician`, website: `${SITE_URL}/#website` }
+const ids = {
+  person: `${SITE_URL}/#person`,
+  physician: `${SITE_URL}/#physician`,
+  website: `${SITE_URL}/#website`,
+}
 
 function siteGraph() {
-  // The locality line reads "Gachibowli, Nanakramguda, Telangana": the areas go in the street address,
-  // so the city (Hyderabad) and state are separate fields, as search engines expect.
-  const areaParts = (contact.locality ?? '').split(',').map((x) => x.trim()).filter((x) => x && x !== 'Telangana')
+  const areaParts = (contact.locality ?? '')
+    .split(',')
+    .map((x) => x.trim())
+    .filter((x) => x && x !== 'Telangana')
+
   const address = {
     '@type': 'PostalAddress',
-    ...(hasValue(contact.addressLine) && { streetAddress: [contact.addressLine, ...areaParts].join(', ') }),
+    ...(hasValue(contact.addressLine) && {
+      streetAddress: [contact.addressLine, ...areaParts].join(', '),
+    }),
     addressLocality: city,
     addressRegion: 'Telangana',
     ...(hasValue(contact.postcode) && { postalCode: contact.postcode }),
     addressCountry: 'IN',
   }
-  const hospital = hasValue(contact.clinic) ? { '@type': 'Hospital', name: contact.clinic.replace(/,\s*Hyderabad$/, ''), address } : undefined
-  const memberships = (doctor.credentials.find((g) => g.category === 'Professional Memberships')?.items ?? []).map((c) => c.title).filter(hasValue)
-  const alumniOf = [...new Set(education.map((c) => c.institution).filter(hasValue))].map((name) => ({ '@type': 'CollegeOrUniversity', name }))
+
+  const hospital = hasValue(contact.clinic)
+    ? {
+        '@type': 'Hospital',
+        name: contact.clinic.replace(/,\s*Hyderabad$/, ''),
+        address,
+      }
+    : undefined
+
+  const memberships = (
+    doctor.credentials.find((g) => g.category === 'Professional Memberships')
+      ?.items ?? []
+  )
+    .map((c) => c.title)
+    .filter(hasValue)
+
+  const alumniOf = [
+    ...new Set(education.map((c) => c.institution).filter(hasValue)),
+  ].map((name) => ({
+    '@type': 'CollegeOrUniversity',
+    name,
+  }))
+
   const image = absoluteUrl('/images/doctor-hero.jpg')
 
   return [
@@ -208,13 +253,24 @@ function siteGraph() {
       url: absoluteUrl('/'),
       image,
       jobTitle: doctor.title,
-      ...(hasValue(doctor.qualifications) && { honorificSuffix: doctor.qualifications }),
-      ...(hasValue(doctor.bioShort) && { description: doctor.bioShort }),
+      ...(hasValue(doctor.qualifications) && {
+        honorificSuffix: doctor.qualifications,
+      }),
+      ...(hasValue(doctor.bioShort) && {
+        description: doctor.bioShort,
+      }),
       ...(hospital && { worksFor: hospital }),
       ...(alumniOf.length > 0 && { alumniOf }),
-      ...(memberships.length > 0 && { memberOf: memberships.map((name) => ({ '@type': 'Organization', name })) }),
+      ...(memberships.length > 0 && {
+        memberOf: memberships.map((name) => ({
+          '@type': 'Organization',
+          name,
+        })),
+      }),
       knowsAbout: areas.map((a) => a.title),
-      ...(doctor.seo.profiles.length > 0 && { sameAs: doctor.seo.profiles }),
+      ...(doctor.seo.profiles.length > 0 && {
+        sameAs: doctor.seo.profiles,
+      }),
     },
     {
       '@type': 'Physician',
@@ -224,7 +280,9 @@ function siteGraph() {
       image,
       medicalSpecialty: ['Oncologic', 'Otolaryngologic'],
       address,
-      ...(hasValue(contact.phone) && { telephone: contact.phone.replace(/\s+/g, '') }),
+      ...(hasValue(contact.phone) && {
+        telephone: contact.phone.replace(/\s+/g, ''),
+      }),
       ...(hasValue(contact.email) && { email: contact.email }),
       areaServed: { '@type': 'City', name: city },
       ...(hospital && { hospitalAffiliation: hospital }),
@@ -240,9 +298,10 @@ function siteGraph() {
   ]
 }
 
-/** The JSON-LD for a page: the site entities plus the page itself. None for pages kept out of search. */
+/** JSON-LD for a page. No structured data for pages kept out of search. */
 export function structuredData(page: PageMeta) {
   if (page.noindex) return undefined
+
   const webPage = {
     '@type': page.schemaType ?? 'WebPage',
     '@id': `${absoluteUrl(page.path)}#webpage`,
@@ -252,21 +311,46 @@ export function structuredData(page: PageMeta) {
     isPartOf: { '@id': ids.website },
     about: { '@id': ids.person },
     inLanguage: 'en-IN',
-    ...(page.schemaType === 'MedicalWebPage' && { specialty: 'Oncologic', audience: { '@type': 'Patient' } }),
+    ...(page.schemaType === 'MedicalWebPage' && {
+      specialty: 'Oncologic',
+      audience: { '@type': 'Patient' },
+    }),
     ...(page.schemaType === 'BlogPosting' && {
       headline: page.headline ?? page.title,
       author: { '@id': ids.person },
       ...(page.published && { datePublished: page.published }),
     }),
   }
+
   const breadcrumbs = page.crumbs?.length
     ? [
         {
           '@type': 'BreadcrumbList',
           '@id': `${absoluteUrl(page.path)}#breadcrumbs`,
-          itemListElement: [{ name: 'Home', path: '/' }, ...page.crumbs].map((c, i) => ({ '@type': 'ListItem', position: i + 1, name: c.name, item: absoluteUrl(c.path) })),
+          itemListElement: [
+            { name: 'Home', path: '/' },
+            ...page.crumbs,
+          ].map((c, i) => ({
+            '@type': 'ListItem',
+            position: i + 1,
+            name: c.name,
+            item: absoluteUrl(c.path),
+          })),
         },
       ]
     : []
-  return { '@context': 'https://schema.org', '@graph': [...siteGraph(), { ...webPage, ...(breadcrumbs.length && { breadcrumb: { '@id': breadcrumbs[0]['@id'] } }) }, ...breadcrumbs] }
+
+  return {
+    '@context': 'https://schema.org',
+    '@graph': [
+      ...siteGraph(),
+      {
+        ...webPage,
+        ...(breadcrumbs.length && {
+          breadcrumb: { '@id': breadcrumbs[0]['@id'] },
+        }),
+      },
+      ...breadcrumbs,
+    ],
+  }
 }
