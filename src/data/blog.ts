@@ -9,21 +9,14 @@ export type BlogPost = {
   draft?: boolean
 }
 
-export const posts: BlogPost[] = [
-  // BLOG 1
+const posts: BlogPost[] = [
   {
     slug: 'persistent-mouth-ulcers-oral-cancer-specialist',
-
-    title:
-      'Persistent Mouth Ulcers: When Should You Consult an Oral Cancer Specialist?',
-
+    title: 'Persistent Mouth Ulcers: When Should You Consult an Oral Cancer Specialist?',
     date: '2026-12-07',
-
     summary:
-      'Learn about persistent mouth ulcers, warning signs of oral cancer, specialist evaluation, diagnosis and treatment options with Dr. Abhinav Thaduri in Hyderabad.',
-
+      'Learn when persistent mouth ulcers need specialist evaluation, the warning signs to look for and how oral cancer is assessed by Dr. Abhinav Thaduri in Hyderabad.',
     image: '/images/persistent-mouth-ulcers.png',
-
     body: `
 ## What Are Persistent Mouth Ulcers?
 
@@ -138,21 +131,14 @@ Do not ignore a mouth ulcer that remains unhealed or unusual changes in your ora
 `,
   },
 
-  // BLOG 2
   {
     slug: 'oral-cancer-surgery-treatment-process',
-
-    title:
-      'How Is Surgery Performed for Oral Cancer? Understanding the Treatment Process',
-
+    title: 'How Is Surgery Performed for Oral Cancer? Understanding the Treatment Process',
     date: '2026-12-09',
-
     summary:
       'Understand how oral cancer surgery is planned, including tumour removal, neck lymph node management, reconstruction and recovery with Dr. Abhinav Thaduri in Hyderabad.',
-
+    image: '/images/web-blog-2-dr-abhinav.png',
     body: `
-## How Is Surgery Performed for Oral Cancer? Understanding the Treatment Process
-
 Oral cancer can affect different parts of the mouth, including the tongue, inner cheeks, gums and floor of the mouth. When surgery is considered an appropriate treatment option, understanding the process can help patients and their families feel more prepared. Oral cancer surgery focuses on removing the tumour, addressing possible involvement of neck lymph nodes and planning reconstruction when required.
 
 As a specialist in head and neck surgical oncology, I believe that treatment should consider both cancer control and the patient’s quality of life. Each surgical plan is developed according to the extent of the disease, the patient’s general health and the expected effects on everyday functions such as speaking and swallowing.
@@ -225,7 +211,15 @@ Yes. Patients can seek a review of an established diagnosis or proposed treatmen
 
 Choosing an experienced head and neck surgical oncologist can help patients understand their diagnosis, surgical options and recovery requirements. Dr. Abhinav Thaduri is a Consultant Head and Neck Surgical Oncologist at Continental Cancer Centre, Continental Hospitals, Hyderabad. He has more than a decade of experience across otolaryngology, head and neck surgery and oncology, with specialist training from AIIMS Rishikesh and Gandhi Medical College, Hyderabad, and visiting fellowship training at the University of Brescia, Italy.
 
-For specialist assessment and individualised treatment planning, visit Dr. Abhinav Thaduri at Continental Cancer Centre, Continental Hospitals, Plot No. 3, Road No. 2, Financial District, Gachibowli, Nanakramguda, Hyderabad, Telangana – 500032.
+For specialist assessment and individualised treatment planning, visit:
+
+**Dr. Abhinav Thaduri**
+
+Continental Cancer Centre, Continental Hospitals
+
+Plot No. 3, Road No. 2, Financial District,  
+Gachibowli, Nanakramguda,  
+Hyderabad, Telangana – 500032.
 
 Timely specialist evaluation can help patients understand their treatment choices, plan appropriate surgical care and receive guidance that considers both cancer control and quality of life.
 `,
@@ -233,21 +227,23 @@ Timely specialist evaluation can help patients understand their treatment choice
 ]
 
 export const publishedPosts = posts
-  .filter((p) => !p.draft)
+  .filter((post) => !post.draft)
   .sort((a, b) => b.date.localeCompare(a.date))
 
-export const findPost = (slug: string | undefined) =>
-  publishedPosts.find((p) => p.slug === slug)
+export const findPost = (slug?: string) =>
+  publishedPosts.find((post) => post.slug === slug)
 
-export const postPath = (p: BlogPost) => `/blog/${p.slug}`
+export const postPath = (post: BlogPost) => `/blog/${post.slug}`
 
-export function formatPostDate(iso: string) {
-  return new Date(iso + 'T00:00:00').toLocaleDateString('en-IN', {
+export function formatPostDate(date: string) {
+  return new Intl.DateTimeFormat('en-IN', {
     day: 'numeric',
     month: 'long',
     year: 'numeric',
-  })
+  }).format(new Date(`${date}T00:00:00`))
 }
 
-export const readingMinutes = (body: string) =>
-  Math.max(1, Math.ceil(body.trim().split(/\s+/).length / 200))
+export function readingMinutes(body: string) {
+  const words = body.trim().split(/\s+/).length
+  return Math.max(1, Math.ceil(words / 200))
+}
