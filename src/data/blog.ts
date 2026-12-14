@@ -8,7 +8,6 @@ export type BlogPost = {
   image?: string
   draft?: boolean
 }
-Piyush
 const posts: BlogPost[] = [
   {
     slug: 'persistent-mouth-ulcers-oral-cancer-specialist',
@@ -18,7 +17,7 @@ const posts: BlogPost[] = [
       'Learn when persistent mouth ulcers need specialist evaluation, the warning signs to look for and how oral cancer is assessed by Dr. Abhinav Thaduri in Hyderabad.',
     image: '/images/persistent-mouth-ulcers.png',
     body: `
-## What Are Persistent Mouth Ulcers?
+## What Are Persistent Mouth Ulcers Hello?
 
 Mouth ulcers are sores that develop on the soft tissues inside the mouth, including the tongue, inner cheeks, gums and floor of the mouth. While some oral sores may resolve, an ulcer that remains unhealed or keeps recurring should not be overlooked.
 
