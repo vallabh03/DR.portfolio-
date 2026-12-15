@@ -116,29 +116,6 @@ I am Dr. Abhinav Thaduri, Consultant Head and Neck Surgical Oncologist at Contin
 My clinical practice includes oral cancer surgery, neck dissection, tumour removal and reconstructive planning. As an Oral Cancer Surgeon in Gachibowli, Hyderabad, I focus on evaluating oral cancers and planning appropriate surgical care. I also provide assessment and surgical care for thyroid, parathyroid, salivary gland, laryngeal and hypopharyngeal cancers.
 
 Patients seeking specialist guidance for head and neck conditions can consult me for evaluation, second opinions, treatment planning and support throughout recovery. As a Head and Neck Cancer Surgeon in Gachibowli, Hyderabad, I aim to provide individualised care that considers both cancer treatment and quality of life.
-
-## Consultation Details
-
-Dr. Abhinav Thaduri
-
-Consultant Head and Neck Surgical Oncologist
-
-Continental Hospitals, Continental Cancer Centre,
-
-Plot No. 3, Road No. 2, Financial District,
-
-Gachibowli, Nanakramguda,
-
-Hyderabad, Telangana – 500032.
-
-Contact: +91 77801 61363
-
-Email: dr.abhinavthaduri.hnonco@gmail.com
-
-Consultation Hours: Monday to Saturday, 9:00 AM – 5:00 PM.
-
-Do not ignore a mouth ulcer that remains unhealed or unusual changes in your oral tissues. Schedule a consultation for a detailed assessment, clear treatment guidance and personalised care focused on both cancer control and quality of life.
-`,
 }
 
 export default post
