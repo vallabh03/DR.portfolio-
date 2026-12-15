@@ -130,8 +130,11 @@ export function blogPages(published: BlogPost[]): PageMeta[] {
         // SEO metadata only. The original article title is preserved.
         title: createBlogSeoTitle(p.title),
 
-        // SEO metadata only. The original summary is preserved.
-        description: createMetaDescription(p.summary),
+        // Use the supplied summary, or generate a fallback for SEO.
+        description: createMetaDescription(
+          p.summary ??
+            `${p.title}. Consult ${doctor.name} for specialist head and neck cancer guidance in Hyderabad.`,
+        ),
 
         schemaType: 'BlogPosting',
         published: p.date,
