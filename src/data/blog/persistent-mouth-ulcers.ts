@@ -1,1 +1,122 @@
 
+
+import type { BlogPost } from '../blog'
+
+const post: BlogPost = {
+  slug: 'persistent-mouth-ulcers-oral-cancer-specialist',
+  title: 'Persistent Mouth Ulcers: Key Signs',
+  date: '2026-11-20',
+  image: '/images/persistent-mouth-ulcers.png',
+
+  body: `
+## What Are Persistent Mouth Ulcers?
+
+Mouth ulcers are sores that develop on the soft tissues inside the mouth, including the tongue, inner cheeks, gums and floor of the mouth. While some oral sores may resolve, an ulcer that remains unhealed or keeps recurring should not be overlooked.
+
+Persistent changes in the oral cavity require proper clinical assessment to understand their underlying cause. In some cases, an unusual or non-healing ulcer may need further investigation to rule out oral cancer.
+
+## When Should You Be Concerned About a Mouth Ulcer?
+
+Not every mouth ulcer is a sign of cancer. However, certain changes should encourage you to seek specialist evaluation.
+
+Watch for the following warning signs:
+
+- **Non-healing ulcers:** A sore that does not show signs of healing or continues to persist.
+- **Recurring mouth sores:** Ulcers that repeatedly develop in the same area.
+- **Unusual tissue changes:** Persistent changes in the appearance or texture of the tongue, gums or inner cheeks.
+- **Difficulty swallowing:** Persistent discomfort or difficulty while swallowing.
+- **Persistent pain:** Unexplained or ongoing discomfort in the mouth.
+- **Neck swelling:** An unusual lump or swelling in the neck that requires evaluation.
+
+These symptoms do not automatically indicate cancer. However, a detailed examination can help determine whether further investigation is necessary.
+
+## What Is Oral Cancer and Which Areas Can It Affect?
+
+Oral cancer develops in the tissues of the mouth and may affect different parts of the oral cavity.
+
+Common areas requiring evaluation include:
+
+1. Tongue
+2. Inner cheeks
+3. Gums
+4. Floor of the mouth
+5. Other oral cavity structures
+
+Oral cancer assessment involves understanding the location and extent of the abnormality. A specialist may recommend further investigations and treatment planning based on the clinical findings.
+
+## How Is a Persistent Mouth Ulcer Evaluated?
+
+Accurate evaluation is important when a mouth ulcer does not heal or presents with unusual changes.
+
+The assessment begins with understanding the patient's symptoms, medical history and clinical concerns. A detailed examination helps assess the affected area and determine whether additional investigations are required.
+
+Depending on the findings, the evaluation may involve:
+
+1. **Clinical examination:** Examining the tongue, gums, inner cheeks, floor of the mouth and other relevant oral structures.
+2. **Diagnostic assessment:** Reviewing the clinical findings and recommending appropriate investigations.
+3. **Biopsy and reports:** Reviewing biopsy findings and relevant diagnostic records when available.
+4. **Treatment planning:** Discussing suitable treatment options based on the diagnosis, disease extent and the patient's general health.
+
+Patients who already have biopsy reports, scans or previous treatment records should bring them during their consultation.
+
+## What Are the Treatment Options for Oral Cancer?
+
+Oral cancer treatment depends on the location, extent of the tumour and individual patient requirements. Surgical treatment is an important part of managing many oral cavity cancers.
+
+Treatment planning may involve:
+
+- **Tumour removal:** Surgical removal of the cancerous tissue according to the extent of the disease.
+- **Neck lymph node management:** Assessment and appropriate surgical management of lymph nodes in the neck.
+- **Neck dissection:** A surgical procedure considered when neck lymph node treatment is required.
+- **Reconstruction:** Planning reconstructive procedures to restore tissue coverage and support oral function and recovery.
+- **Multidisciplinary treatment:** Coordination with radiation oncology, medical oncology, reconstruction and rehabilitation specialists when needed.
+
+Treatment planning considers cancer control alongside important aspects of everyday life, including speech, swallowing and overall quality of life.
+
+## Why Is Functional Recovery Important After Oral Cancer Surgery?
+
+Oral cancer treatment involves more than removing a tumour. The ability to speak, swallow, eat comfortably and return to daily activities is also an important part of recovery.
+
+Functional recovery and survivorship are important considerations throughout treatment planning and follow-up.
+
+Depending on individual requirements, recovery support may involve coordination with speech and swallowing therapy, nutrition and rehabilitation services. The needs of family members and caregivers are also important during the recovery journey.
+
+## Frequently Asked Questions
+
+### 1. Does every persistent mouth ulcer indicate oral cancer?
+
+No. Not every persistent mouth ulcer is cancerous. However, an ulcer that does not heal or repeatedly develops should undergo appropriate medical evaluation to identify its cause.
+
+### 2. When should I consult an oral cancer specialist?
+
+You should consider specialist evaluation when you notice a persistent mouth ulcer, unusual changes in oral tissues, ongoing discomfort or unexplained neck swelling.
+
+### 3. Which areas of the mouth can oral cancer affect?
+
+Oral cancer can affect the tongue, inner cheeks, gums, floor of the mouth and other oral cavity structures.
+
+### 4. Is surgery necessary for every oral cancer patient?
+
+Not necessarily. Treatment depends on the diagnosis, location and extent of the disease, previous treatment and the patient's general health.
+
+### 5. Why is reconstruction important after oral cancer surgery?
+
+Reconstruction helps restore tissue coverage and supports oral function, swallowing and recovery following cancer surgery. The approach depends on the extent of surgery and individual requirements.
+
+## Consult Dr. Abhinav Thaduri for Oral Cancer Evaluation in Hyderabad
+
+If you are looking for an Oral Cancer Specialist in Gachibowli, Hyderabad, timely evaluation by a specialised head and neck surgical oncologist can help identify concerning oral changes and determine appropriate next steps.
+
+Dr. Abhinav Thaduri is a Consultant Head and Neck Surgical Oncologist at Continental Hospitals, Hyderabad. He holds MBBS, MS (ORL-HNS) and M.Ch (Head & Neck Surgery & Oncology) qualifications and has more than a decade of experience across otolaryngology, head and neck surgery and oncology.
+
+He completed his M.Ch at AIIMS Rishikesh and MS at Gandhi Medical College, Hyderabad. He also completed visiting fellowship training at the University of Brescia, Italy.
+
+His clinical practice includes oral cancer surgery, neck dissection, tumour removal and reconstructive planning.
+
+[Learn more about Dr. Abhinav Thaduri](https://continentalhospitals.com/doctors/dr-abhinav-thaduri/).
+
+Do not ignore a mouth ulcer that remains unhealed or unusual changes in your oral tissues. Schedule a consultation for a detailed assessment and personalised care.
+`,
+}
+
+export default post
