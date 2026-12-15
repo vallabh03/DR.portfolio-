@@ -14,8 +14,7 @@ Head and neck cancers affect important areas involved in speaking, swallowing, b
 
 If you are searching for a Head and Neck Cancer Surgeon in Gachibowli, Hyderabad, understanding your symptoms, available treatment options and the importance of specialist evaluation is an important first step.
 
-Dr. Abhinav Thaduri, <a
-  href="https://www.drabhinavthaduri.in/">Consultant Head & Neck Surgical Oncologist</a>, specialises in the surgical management of head and neck cancers, including oral cavity cancers, thyroid cancers, salivary gland tumours, laryngeal cancers and other complex conditions involving the head and neck region.
+Dr. Abhinav Thaduri, [**Consultant Head & Neck Surgical Oncologist**](https://www.drabhinavthaduri.in/), specialises in the surgical management of head and neck cancers, including oral cavity cancers, thyroid cancers, salivary gland tumours, laryngeal cancers and other complex conditions involving the head and neck region.
 
 This guide explains when to seek specialist attention, how head and neck cancer is diagnosed, what treatment options may be considered and how to make informed decisions about your care.
 
