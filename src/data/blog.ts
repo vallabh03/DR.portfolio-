@@ -13,7 +13,7 @@ export const posts: BlogPost[] = [
   {
     slug: 'persistent-mouth-ulcers-oral-cancer-specialist',
     title: 'Persistent Mouth Ulcers: Key Signs',
-    date: '2026-12-07',
+    date: '2026-11-20',
     image: '/images/persistent-mouth-ulcers.png',
     body: `
 ## What Are Persistent Mouth Ulcers?
