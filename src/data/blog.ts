@@ -129,7 +129,7 @@ Do not ignore a mouth ulcer that remains unhealed or unusual changes in your ora
   {
     slug: 'oral-cancer-surgery-treatment-process',
     title: 'Oral Cancer Surgery: Treatment Process',
-    date: '2026-12-09',
+    date: '2026-11-28',
     summary:
       'Understand oral cancer surgery, including tumour removal, neck lymph node management, reconstruction and recovery after treatment.',
     image: '/images/web-blog-2-dr-abhinav.png',
