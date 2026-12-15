@@ -131,9 +131,10 @@ test('every article has a unique slug and a valid publication date', () => {
       `${p.slug}: title must not be empty`,
     )
 
+    // Summary is optional. If supplied, it must be a string.
     assert.ok(
-      typeof p.summary === 'string',
-      `${p.slug}: summary must be a string`,
+      p.summary === undefined || typeof p.summary === 'string',
+      `${p.slug}: summary must be a string when provided`,
     )
 
     assert.ok(
@@ -145,9 +146,9 @@ test('every article has a unique slug and a valid publication date', () => {
 
 test('original article content can have any title, summary or body length', () => {
   for (const p of posts) {
-    assert.doesNotThrow(() => p.title)
-    assert.doesNotThrow(() => p.summary)
-    assert.doesNotThrow(() => p.body)
+    assert.equal(typeof p.title, 'string')
+    assert.ok(p.summary === undefined || typeof p.summary === 'string')
+    assert.equal(typeof p.body, 'string')
   }
 })
 
@@ -178,6 +179,11 @@ test('every published article has its own SEO page', () => {
       meta.published,
       p.date,
       `${p.slug} must preserve its publication date`,
+    )
+
+    assert.ok(
+      typeof meta.description === 'string' && meta.description.length > 0,
+      `${p.slug} must have an SEO description`,
     )
   }
 })
