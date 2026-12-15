@@ -116,6 +116,9 @@ I am Dr. Abhinav Thaduri, Consultant Head and Neck Surgical Oncologist at Contin
 My clinical practice includes oral cancer surgery, neck dissection, tumour removal and reconstructive planning. As an Oral Cancer Surgeon in Gachibowli, Hyderabad, I focus on evaluating oral cancers and planning appropriate surgical care. I also provide assessment and surgical care for thyroid, parathyroid, salivary gland, laryngeal and hypopharyngeal cancers.
 
 Patients seeking specialist guidance for head and neck conditions can consult me for evaluation, second opinions, treatment planning and support throughout recovery. As a Head and Neck Cancer Surgeon in Gachibowli, Hyderabad, I aim to provide individualised care that considers both cancer treatment and quality of life.
+
+Do not ignore a mouth ulcer that remains unhealed or unusual changes in your oral tissues. Schedule a consultation for a detailed assessment, clear treatment guidance and personalised care focused on both cancer control and quality of life.
+`,
 }
 
 export default post
