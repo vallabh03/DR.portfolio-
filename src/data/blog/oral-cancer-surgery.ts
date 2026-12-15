@@ -3,8 +3,8 @@
 import type { BlogPost } from '../blog'
 
 const post: BlogPost = {
-  slug: 'oral-cancer-surgery-treatment-process',
-  title: 'Oral Cancer Surgery: Treatment Process',
+  slug: 'how-is-surgery-performed-for-oral-cancer-understanding-the-treatment-process',
+  title: 'How Is Surgery Performed for Oral Cancer? Understanding the Treatment Process',
   date: '2026-11-28',
   image: '/images/web-blog-2-dr-abhinav.png',
 
