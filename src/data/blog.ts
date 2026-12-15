@@ -1,8 +1,7 @@
 
-import persistentMouthUlcers from './blog/persistent-mouth-ulcers'
-import oralCancerSurgery from './blog/oral-cancer-surgery'
-import headAndNeckCancer from './blog/head-and-neck-cancer'
-
+import persistentMouthUlcers from './blog/persistent-mouth-ulcers.ts'
+import oralCancerSurgery from './blog/oral-cancer-surgery.ts'
+import headAndNeckCancer from './blog/head-and-neck-cancer.ts'
 /**
  * Structure of an individual blog article.
  */
