@@ -5,7 +5,7 @@ import type { BlogPost } from '../blog'
 const post: BlogPost = {
   slug: 'oral-cancer-surgery-treatment-process',
   title: 'Oral Cancer Surgery: Treatment Process',
-  date: '2026-12-09',
+  date: '2026-11-28',
   image: '/images/web-blog-2-dr-abhinav.png',
 
   body: `
