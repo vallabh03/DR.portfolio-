@@ -14,8 +14,6 @@ export const posts: BlogPost[] = [
     slug: 'persistent-mouth-ulcers-oral-cancer-specialist',
     title: 'Persistent Mouth Ulcers: Key Signs',
     date: '2026-12-07',
-    summary:
-      'Learn when a persistent mouth ulcer needs specialist evaluation, warning signs of oral cancer and available treatment options.',
     image: '/images/persistent-mouth-ulcers.png',
     body: `
 ## What Are Persistent Mouth Ulcers?
