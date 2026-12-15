@@ -3,7 +3,7 @@ export type BlogPost = {
   slug: string
   title: string
   date: string
-  summary: string
+  summary?: string
   body: string
   image?: string
   draft?: boolean
