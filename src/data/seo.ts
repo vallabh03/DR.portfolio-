@@ -36,6 +36,57 @@ export type PageMeta = {
   crumbs?: { name: string; path: string }[]
 }
 
+/** Recommended maximum lengths for search metadata only. */
+export const MAX_SEO_TITLE_LENGTH = 65
+export const MAX_META_DESCRIPTION_LENGTH = 160
+
+/**
+ * Shortens metadata without modifying original article content.
+ * This function is only for SEO title and description fields.
+ */
+function truncateText(value: string, maxLength: number): string {
+  const text = value.trim()
+
+  if (text.length <= maxLength) return text
+  if (maxLength <= 0) return ''
+
+  const shortened = text.slice(0, maxLength - 1).trimEnd()
+
+  return `${shortened}…`
+}
+
+/**
+ * Generates an SEO title for a blog article.
+ * The original article title remains unchanged elsewhere.
+ */
+export function createBlogSeoTitle(
+  articleTitle: string,
+  brandName = doctor.name,
+): string {
+  const cleanTitle = articleTitle.trim()
+  const cleanBrand = brandName.trim()
+  const suffix = cleanBrand ? ` | ${cleanBrand}` : ''
+
+  if (!suffix) {
+    return truncateText(cleanTitle, MAX_SEO_TITLE_LENGTH)
+  }
+
+  const availableLength = MAX_SEO_TITLE_LENGTH - suffix.length
+
+  if (availableLength <= 0) {
+    return truncateText(`${cleanTitle}${suffix}`, MAX_SEO_TITLE_LENGTH)
+  }
+
+  return `${truncateText(cleanTitle, availableLength)}${suffix}`
+}
+
+/**
+ * Generates a meta description without changing the original summary.
+ */
+export function createMetaDescription(description: string): string {
+  return truncateText(description, MAX_META_DESCRIPTION_LENGTH)
+}
+
 const { contact } = doctor
 const city = 'Hyderabad'
 const practice = hasValue(contact.clinic) ? contact.clinic : city
@@ -55,13 +106,18 @@ const education = (
 
 /**
  * Blog index and individual published article pages.
+ *
+ * SEO title and description are generated separately.
+ * Original article titles and summaries are never modified.
  */
 export function blogPages(published: BlogPost[]): PageMeta[] {
   return [
     {
       path: '/blog',
-      title: `Head and Neck Cancer Articles | ${doctor.name}`,
-      description: `Articles by ${doctor.name}, ${role} at ${practice}, on head and neck cancer care for patients and families.`,
+      title: createBlogSeoTitle('Head and Neck Cancer Articles'),
+      description: createMetaDescription(
+        `Articles by ${doctor.name}, ${role} at ${practice}, on head and neck cancer care for patients and families.`,
+      ),
       schemaType: 'CollectionPage',
       noindex: published.length === 0,
       crumbs: [{ name: 'Blog', path: '/blog' }],
@@ -70,11 +126,19 @@ export function blogPages(published: BlogPost[]): PageMeta[] {
     ...published.map(
       (p): PageMeta => ({
         path: postPath(p.slug),
-        title: `${p.title} | ${doctor.name}`,
-        description: p.summary,
+
+        // SEO metadata only. The original article title is preserved.
+        title: createBlogSeoTitle(p.title),
+
+        // SEO metadata only. The original summary is preserved.
+        description: createMetaDescription(p.summary),
+
         schemaType: 'BlogPosting',
         published: p.date,
+
+        // Keep the complete original title in structured data.
         headline: p.title,
+
         crumbs: [
           { name: 'Blog', path: '/blog' },
           { name: p.title, path: postPath(p.slug) },
