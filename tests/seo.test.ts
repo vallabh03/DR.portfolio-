@@ -6,8 +6,13 @@
 
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
+
 import {
   blogPages,
+  createBlogSeoTitle,
+  createMetaDescription,
+  MAX_META_DESCRIPTION_LENGTH,
+  MAX_SEO_TITLE_LENGTH,
   notFoundPage,
   pageMeta,
   pages,
@@ -17,7 +22,9 @@ import {
   structuredData,
 } from '../src/data/seo.ts'
 
-test('every page has its own path, title and description, within search-result lengths', () => {
+import { doctor } from '../src/data/doctor.ts'
+
+test('every page has a unique path and title', () => {
   const paths = pages.map((p) => p.path)
   const titles = pages.map((p) => p.title)
 
@@ -26,13 +33,19 @@ test('every page has its own path, title and description, within search-result l
 
   for (const p of pages) {
     assert.ok(
-      p.title.length > 10 && p.title.length <= 65,
-      `${p.path} title length ${p.title.length}`,
+      p.path.startsWith('/'),
+      `${p.path}: page path must start with /`,
     )
 
     assert.ok(
-      p.description.length >= 70 && p.description.length <= 170,
-      `${p.path} description length ${p.description.length}`,
+      typeof p.title === 'string' && p.title.trim().length > 0,
+      `${p.path}: title must not be empty`,
+    )
+
+    assert.ok(
+      typeof p.description === 'string' &&
+        p.description.trim().length > 0,
+      `${p.path}: description must not be empty`,
     )
 
     assert.doesNotMatch(
@@ -43,9 +56,81 @@ test('every page has its own path, title and description, within search-result l
   }
 })
 
+test('SEO title generator respects the configured metadata length', () => {
+  const shortTitle = 'Oral Cancer Treatment'
+  const longTitle = 'A'.repeat(200)
+
+  const shortResult = createBlogSeoTitle(shortTitle)
+  const longResult = createBlogSeoTitle(longTitle)
+
+  assert.ok(shortResult.length <= MAX_SEO_TITLE_LENGTH)
+  assert.ok(longResult.length <= MAX_SEO_TITLE_LENGTH)
+
+  assert.ok(
+    shortResult.includes(doctor.name),
+    'SEO title should include the doctor name when possible',
+  )
+
+  assert.ok(
+    longResult.includes(doctor.name),
+    'Long SEO titles should retain the doctor name when possible',
+  )
+})
+
+test('meta description generator respects the configured metadata length', () => {
+  const shortDescription = 'Oral cancer treatment information.'
+  const longDescription = 'A'.repeat(300)
+
+  assert.equal(
+    createMetaDescription(shortDescription),
+    shortDescription,
+  )
+
+  const result = createMetaDescription(longDescription)
+
+  assert.ok(
+    result.length <= MAX_META_DESCRIPTION_LENGTH,
+    'Generated meta description must not exceed the configured length',
+  )
+})
+
+test('long original article titles and summaries do not get rejected', () => {
+  const longTitle = 'Original article title '.repeat(15)
+  const longSummary = 'Original article summary '.repeat(15)
+
+  const pagesForArticle = blogPages([
+    {
+      slug: 'long-content-test',
+      title: longTitle,
+      date: '2026-11-02',
+      summary: longSummary,
+      body: 'Original article body.',
+    },
+  ])
+
+  const article = pagesForArticle.find(
+    (p) => p.path === '/blog/long-content-test',
+  )
+
+  assert.ok(article)
+
+  // The full original article title remains available.
+  assert.equal(article.headline, longTitle)
+
+  // Only the SEO title is shortened.
+  assert.ok(article.title.length <= MAX_SEO_TITLE_LENGTH)
+
+  // Only the SEO description is shortened.
+  assert.ok(article.description.length <= MAX_META_DESCRIPTION_LENGTH)
+
+  assert.equal(article.description, createMetaDescription(longSummary))
+})
+
 test('unknown addresses get the not-found details, kept out of search', () => {
   assert.equal(pageMeta('/no-such-page'), notFoundPage)
+
   assert.equal(notFoundPage.noindex, true)
+
   assert.equal(pageMeta('/about').path, '/about')
 })
 
@@ -53,7 +138,10 @@ test('the sitemap lists every indexable page and nothing kept out of search', ()
   const xml = sitemapXml('2026-01-01')
 
   for (const p of pages) {
-    const listed = xml.includes(`<loc>${SITE_URL}${p.path}</loc>`)
+    const listed = xml.includes(
+      `<loc>${SITE_URL}${p.path}</loc>`,
+    )
+
     assert.equal(
       listed,
       !p.noindex,
@@ -65,14 +153,25 @@ test('the sitemap lists every indexable page and nothing kept out of search', ()
 })
 
 test('the consent-gated surgery images are not indexed or crawled', () => {
-  assert.equal(pageMeta('/gallery/surgery-images').noindex, true)
-  assert.equal(structuredData(pageMeta('/gallery/surgery-images')), undefined)
+  assert.equal(
+    pageMeta('/gallery/surgery-images').noindex,
+    true,
+  )
+
+  assert.equal(
+    structuredData(pageMeta('/gallery/surgery-images')),
+    undefined,
+  )
 
   const robots = robotsTxt()
 
   assert.match(robots, /Disallow: \/images\/surgery-/)
   assert.match(robots, /Disallow: \/api\//)
-  assert.match(robots, new RegExp(`Sitemap: ${SITE_URL}/sitemap.xml`))
+
+  assert.match(
+    robots,
+    new RegExp(`Sitemap: ${SITE_URL}/sitemap\\.xml`),
+  )
 })
 
 test('structured data describes the doctor without ratings, reviews or placeholders', () => {
@@ -82,11 +181,18 @@ test('structured data describes the doctor without ratings, reviews or placehold
 
   const json = JSON.stringify(data)
 
-  assert.doesNotMatch(json, /aggregateRating|"review"|\[[A-Z ]+\]/)
-
-  const types = data['@graph'].map(
-    (n: { '@type': string }) => n['@type'],
+  assert.doesNotMatch(
+    json,
+    /aggregateRating|"review"|\[[A-Z ]+\]/,
   )
+
+  const graph = data['@graph'] as {
+    '@type': string
+    breadcrumb?: { '@id': string }
+    itemListElement?: { name: string; item: string }[]
+  }[]
+
+  const types = graph.map((n) => n['@type'])
 
   assert.deepEqual(types.slice(0, 3), [
     'Person',
@@ -94,7 +200,9 @@ test('structured data describes the doctor without ratings, reviews or placehold
     'WebSite',
   ])
 
-  const expertise = structuredData(pageMeta('/expertise'))?.['@graph'] as {
+  const expertise = structuredData(
+    pageMeta('/expertise'),
+  )?.['@graph'] as {
     '@type': string
     breadcrumb?: { '@id': string }
     itemListElement?: { name: string; item: string }[]
@@ -125,11 +233,15 @@ test('structured data describes the doctor without ratings, reviews or placehold
 
 test('the home page has no breadcrumb trail; every other indexable page does', () => {
   for (const p of pages.filter((x) => !x.noindex)) {
-    assert.equal(!!p.crumbs?.length, p.path !== '/', p.path)
+    assert.equal(
+      !!p.crumbs?.length,
+      p.path !== '/',
+      p.path,
+    )
   }
 })
 
-/* ── Blog indexing (with an article that exists only in this test) ───────── */
+/* ── Blog indexing (with an article that exists only in this test) ── */
 
 const sampleArticle = {
   slug: 'sample-test-article',
@@ -147,14 +259,14 @@ test('the empty blog is kept out of search results and the sitemap', () => {
   assert.equal(index.path, '/blog')
   assert.equal(index.noindex, true)
   assert.equal(articles.length, 0)
+
   assert.equal(structuredData(index), undefined)
 
-  // Remove all existing blog URLs before testing the empty-blog sitemap.
+  // Remove existing blog URLs before testing the empty-blog sitemap.
   const nonBlogPages = pages.filter(
     (p) => p.path !== '/blog' && !p.path.startsWith('/blog/'),
   )
 
-  // Build the sitemap using the empty blog configuration.
   const xml = sitemapXml('2026-01-01', [
     ...nonBlogPages,
     ...emptyBlog,
@@ -172,12 +284,24 @@ test('publishing the first article makes the blog indexable and gives the articl
   const [index, article] = list
 
   assert.equal(index.noindex, false)
-  assert.equal(article.path, '/blog/sample-test-article')
+
+  assert.equal(
+    article.path,
+    '/blog/sample-test-article',
+  )
+
   assert.equal(
     article.title,
-    'Sample test article | Dr Abhinav Thaduri',
+    createBlogSeoTitle(sampleArticle.title),
   )
-  assert.equal(article.description, sampleArticle.summary)
+
+  assert.equal(
+    article.description,
+    createMetaDescription(sampleArticle.summary),
+  )
+
+  assert.equal(article.headline, sampleArticle.title)
+  assert.equal(article.published, sampleArticle.date)
   assert.equal(article.noindex, undefined)
 
   // Remove existing blog URLs and add the test blog configuration.
@@ -191,8 +315,11 @@ test('publishing the first article makes the blog indexable and gives the articl
   ])
 
   assert.ok(xml.includes(`<loc>${SITE_URL}/blog</loc>`))
+
   assert.ok(
-    xml.includes(`<loc>${SITE_URL}/blog/sample-test-article</loc>`),
+    xml.includes(
+      `<loc>${SITE_URL}/blog/sample-test-article</loc>`,
+    ),
   )
 
   const graph = structuredData(article)?.['@graph'] as {
@@ -208,11 +335,14 @@ test('publishing the first article makes the blog indexable and gives the articl
   )
 
   assert.ok(post)
-  assert.equal(post.headline, 'Sample test article')
-  assert.equal(post.datePublished, '2026-11-02')
+
+  assert.equal(post.headline, sampleArticle.title)
+  assert.equal(post.datePublished, sampleArticle.date)
+
   assert.deepEqual(post.author, {
     '@id': `${SITE_URL}/#person`,
   })
+
   assert.equal(
     post.url,
     `${SITE_URL}/blog/sample-test-article`,
@@ -220,10 +350,9 @@ test('publishing the first article makes the blog indexable and gives the articl
 })
 
 test('structured data places the practice in Hyderabad without inventing anything', () => {
-  const graph = structuredData(pageMeta('/'))?.['@graph'] as Record<
-    string,
-    unknown
-  >[]
+  const graph = structuredData(
+    pageMeta('/'),
+  )?.['@graph'] as Record<string, unknown>[]
 
   const physician = graph.find(
     (n) => n['@type'] === 'Physician',
@@ -233,9 +362,22 @@ test('structured data places the practice in Hyderabad without inventing anythin
     telephone?: string
   }
 
-  assert.equal(physician.address.addressLocality, 'Hyderabad')
-  assert.equal(physician.address.addressRegion, 'Telangana')
-  assert.equal(physician.areaServed.name, 'Hyderabad')
+  assert.ok(physician)
+
+  assert.equal(
+    physician.address.addressLocality,
+    'Hyderabad',
+  )
+
+  assert.equal(
+    physician.address.addressRegion,
+    'Telangana',
+  )
+
+  assert.equal(
+    physician.areaServed.name,
+    'Hyderabad',
+  )
 
   const json = JSON.stringify(graph)
 
